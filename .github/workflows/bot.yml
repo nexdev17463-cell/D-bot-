@@ -1,10 +1,10 @@
-name: Run String Session Bot
+name: Run String Session Bot (Premium)
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - premium-ui
 
 jobs:
   run-bot:
@@ -27,4 +27,5 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           API_ID: ${{ secrets.API_ID }}
           API_HASH: ${{ secrets.API_HASH }}
+          DEVELOPER_USERNAME: ${{ secrets.DEVELOPER_USERNAME }}
         run: python bot.py
