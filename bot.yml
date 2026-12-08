@@ -1,0 +1,31 @@
+name: Velvet Session Bot (Rich Messages)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - polish/velvet-ux-7f3a
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          BOT_TOKEN:          ${{ secrets.BOT_TOKEN }}
+          API_ID:             ${{ secrets.API_ID }}
+          API_HASH:           ${{ secrets.API_HASH }}
+          DEVELOPER_USERNAME: ${{ secrets.DEVELOPER_USERNAME }}
+        run: python bot.py
