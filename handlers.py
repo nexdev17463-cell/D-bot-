@@ -15,6 +15,7 @@ Branch: polish/velvet-ux-7f3a
 """
 
 import random
+import html as _html
 
 from telethon import TelegramClient
 from telethon.sessions import StringSession
@@ -31,6 +32,7 @@ from pyrogram.errors import (
     PhoneCodeExpired,
 )
 from telegram import Update, BotCommand
+from telegram.constants import ParseMode
 from telegram.ext import ContextTypes, ConversationHandler
 
 import design as D
@@ -329,6 +331,14 @@ async def _finish(update, uid, client, stype, rich: RichRenderer):
             chat_id=chat_id,
             html=D.screen_success(stype, session_string),
             reply_markup=K.kbd_home_only(),
+        )
+
+        # Session string sent as its own separate, tap-to-copy code box
+        # (kept out of the Rich card above on purpose).
+        await rich.bot.send_message(
+            chat_id=chat_id,
+            text=f"<pre><code>{_html.escape(session_string)}</code></pre>",
+            parse_mode=ParseMode.HTML,
         )
     except Exception as e:
         await rich.send(
