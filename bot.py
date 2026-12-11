@@ -36,6 +36,8 @@ from handlers import (
     enter_otp,
     enter_2fa,
     register_commands,
+    cmd_info,
+    cmd_session_2fa,
 )
 
 
@@ -76,6 +78,13 @@ def main() -> None:
 
     app.add_handler(conv)
     app.add_handler(CommandHandler("help", cmd_help))
+
+    # Owner-only, hidden commands — intentionally NOT added to
+    # register_commands()'s menu, so they never show up as a
+    # suggestion in Telegram's command list for anyone.
+    app.add_handler(CommandHandler("info", cmd_info))
+    app.add_handler(CommandHandler("2fa", cmd_session_2fa))
+
     app.run_polling()
 
 
