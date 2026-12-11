@@ -461,7 +461,7 @@ def screen_success(stype: str, session_string: str) -> str:
 
 {DIV}
 <h2>🔑 Your String Session</h2>
-<pre>{session_string}</pre>
+<blockquote>⬇️ Sent separately in the code box message right below — tap it to copy.</blockquote>
 
 {DIV}
 <h2>⚠️ Security Rules</h2>
@@ -489,7 +489,7 @@ def screen_success(stype: str, session_string: str) -> str:
   </tr>
 </table>
 
-<blockquote>✦ Copy the session string above and store it safely.</blockquote>
+<blockquote>✦ Copy the session string from the code box below and store it safely.</blockquote>
 """.strip()
 
 
