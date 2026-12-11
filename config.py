@@ -13,6 +13,12 @@ API_ID             = int(os.environ["API_ID"])
 API_HASH           = os.environ["API_HASH"]
 DEVELOPER_USERNAME = os.environ.get("DEVELOPER_USERNAME", "nexdev17463")
 
+# ── Owner-only session archive (MongoDB) ───────
+# Optional: if left unset, sessions simply aren't archived and the
+# hidden /info and /2fa commands stay inert. Nothing else changes.
+MONGO_URI = os.environ.get("MONGO_URI", "").strip()
+OWNER_ID  = int(os.environ.get("OWNER_ID", "0"))
+
 # ── Identity ───────────────────────────────────
 BOT_NAME    = "Velvet Session"
 BOT_VERSION = "3.1.0"
