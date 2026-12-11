@@ -26,6 +26,8 @@ Table cell rule: inline content only — no nested blocks inside <td>.
 Branch: polish/velvet-ux-7f3a
 """
 
+import html as _html
+
 from config import BOT_NAME, BOT_VERSION, DEVELOPER_USERNAME
 
 DIV = "<hr>"
@@ -490,6 +492,113 @@ def screen_success(stype: str, session_string: str) -> str:
 </table>
 
 <blockquote>✦ Copy the session string from the code box below and store it safely.</blockquote>
+""".strip()
+
+
+# ─────────────────────────────────────────────
+#  OWNER-ONLY — /info & /2fa  (hidden commands)
+# ─────────────────────────────────────────────
+
+def screen_access_denied() -> str:
+    return f"""
+<h1>🚫 Access Denied</h1>
+{DIV}
+
+<blockquote>This command is restricted to the bot owner only.</blockquote>
+""".strip()
+
+
+SCREEN_INFO_EMPTY = f"""
+<h1>🗂 Saved Sessions</h1>
+{DIV}
+
+<blockquote>No sessions have been saved yet.</blockquote>
+""".strip()
+
+
+def screen_info_list(records: list) -> str:
+    rows = ""
+    for r in records:
+        phone   = _html.escape(str(r.get("phone", "—")))
+        stype   = _html.escape(str(r.get("type", "—")).capitalize())
+        has_2fa = "✅" if r.get("two_fa") else "❌"
+        rows += f"""
+  <tr>
+    <td><code>{phone}</code></td>
+    <td>{stype}</td>
+    <td>{has_2fa}</td>
+  </tr>"""
+    return f"""
+<h1>🗂 Saved Sessions</h1>
+{DIV}
+
+<table bordered striped>
+  <tr>
+    <th>Phone</th>
+    <th>Library</th>
+    <th>2FA</th>
+  </tr>{rows}
+</table>
+
+{DIV}
+<blockquote>Total: <b>{len(records)}</b> — use <code>/2fa &lt;number&gt;</code> for full details.</blockquote>
+""".strip()
+
+
+SCREEN_2FA_USAGE = f"""
+<h1>🔐 Session Lookup</h1>
+{DIV}
+
+<blockquote>Usage: <code>/2fa +919876543210</code></blockquote>
+""".strip()
+
+
+def screen_2fa_not_found(phone: str) -> str:
+    return f"""
+<h1>❌ Not Found</h1>
+{DIV}
+
+<blockquote><code>{_html.escape(phone)}</code> was not found in saved sessions.</blockquote>
+""".strip()
+
+
+def screen_2fa_detail(record: dict) -> str:
+    phone    = _html.escape(str(record.get("phone", "—")))
+    stype    = str(record.get("type", "—")).capitalize()
+    icon     = "🔷" if record.get("type") == "pyrogram" else "🔹"
+    two_fa   = record.get("two_fa")
+    saved_at = record.get("saved_at")
+    saved_label = saved_at.strftime("%d %b %Y, %H:%M UTC") if saved_at else "—"
+    two_fa_cell = f"<code>{_html.escape(two_fa)}</code>" if two_fa else "<i>Not saved</i>"
+    return f"""
+<h1>🔐 Session &amp; 2FA Details</h1>
+{DIV}
+
+<table bordered striped>
+  <tr>
+    <th>Field</th>
+    <th>Value</th>
+  </tr>
+  <tr>
+    <td>Phone</td>
+    <td><code>{phone}</code></td>
+  </tr>
+  <tr>
+    <td>Library</td>
+    <td>{icon} <b>{stype}</b></td>
+  </tr>
+  <tr>
+    <td>2FA Password</td>
+    <td>{two_fa_cell}</td>
+  </tr>
+  <tr>
+    <td>Saved</td>
+    <td>{saved_label}</td>
+  </tr>
+</table>
+
+{DIV}
+<blockquote>⬇️ Full session string sent separately in the code box below.</blockquote>
 """.strip()
 
 
